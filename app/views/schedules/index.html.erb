@@ -26,6 +26,7 @@
   <tbody>
     <% @schedules.each do |schedule| %>
       <tr>
+
         <td><%= schedule.id %></td>
 
         <td><%= schedule.title %></td>
@@ -47,7 +48,7 @@
         </td>
 
         <td>
-          <%= link_to "詳細", schedule %>
+          <%= link_to "詳細", schedule_path(schedule) %>
         </td>
 
         <td>
@@ -56,11 +57,11 @@
 
         <td>
           <%= link_to "削除",
-            schedule,
-            data: {
-              turbo_method: :delete,
-              turbo_confirm: "予定を削除しますか？"
-            } %>
+              schedule_path(schedule),
+              data: {
+                turbo_method: :delete,
+                turbo_confirm: "予定を削除しますか？"
+              } %>
         </td>
 
       </tr>
